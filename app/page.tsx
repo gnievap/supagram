@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState } from "react";
 import { getTimeAgo } from "./utils/time";
 import { posts as initialPosts, type Post } from "./mocks/posts";
+//import { supabase } from "./utils/supabase";
+
 
 function HeartIcon({ filled }: { filled: boolean }) {
   if (filled) {
@@ -107,6 +109,25 @@ export default function Home() {
       )
     );
   };
+
+//   useEffect(() => {
+//     const fetchPosts = async () => {
+//       const { data, error} = await supabase
+//         .from('posts_new')
+//         .select("id, image_url, caption, likes")
+//         .gt("Likes", 5)
+//         .order("Likes", { ascending: false })
+//         .limit(10);
+
+//       if ( error) {
+//         console.error('Error fetching posts:', error);
+//       } else {
+//         console.log('Posts obtenidos:', data);
+//       }
+//   };
+
+//   fetchPosts();
+// },[]);
 
   return (
     <div className="min-h-screen bg-background">
